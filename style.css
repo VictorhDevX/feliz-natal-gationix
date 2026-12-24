@@ -1,0 +1,233 @@
+:root {
+  --night: #0a1a33;
+  --cream: #fbf3e4;
+  --ink: #3a2320;
+  --red: #b81631;
+  --hand: "Caveat", "Segoe Print", "Bradley Hand", "Noteworthy", cursive;
+  /* o buquê cabe na tela tanto em pé (celular) quanto deitada (computador) */
+  --w: min(83vw, 64vh, 680px);
+  --u: calc(var(--w) / 600); /* 1 unidade do desenho */
+}
+@supports (height: 1svh) {
+  :root { --w: min(83vw, 64svh, 680px); }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+body {
+  position: fixed;
+  inset: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--hand);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Papai Noel ---------- */
+#santa {
+  position: absolute; left: 0; top: 0;
+  width: clamp(270px, 36vw, 540px);
+  visibility: hidden;
+  will-change: transform;
+  pointer-events: none;
+}
+#santa svg { display: block; width: 100%; overflow: visible; }
+#santa .leg { animation: gallop .62s ease-in-out infinite alternate; }
+#santa .leg.b { animation-delay: -.62s; }
+@keyframes gallop {
+  from { transform: rotate(-34deg); }
+  to   { transform: rotate(30deg); }
+}
+
+/* ---------- Ordem das camadas ---------- */
+#sky { z-index: 0; }
+#santa { z-index: 1; }
+#elf.behind { z-index: 2; } /* escondido atrás do pinheiro */
+#trees { z-index: 3; }
+#snow-back, #elf, #grip { z-index: 4; }
+#stage { z-index: 5; }
+#snow-front { z-index: 6; }
+#bubble, #hint { z-index: 7; }
+
+/* ---------- Resmungo, o duende ---------- */
+#elf, #grip { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+#elf { transform-origin: 50% 96.67%; will-change: transform; }
+#elf svg, #grip svg { display: block; width: 100%; overflow: visible; }
+#elf .opt { display: none; }
+#elf.sneak .a-sneak, #elf.cross .a-cross, #elf.awe .a-awe,
+#elf.sly .m-sly, #elf.grump .m-grump, #elf.wow .m-wow,
+#elf.loot .sack { display: inline; }
+#elf.head .body { display: none; }
+
+#bubble {
+  position: absolute; left: 0; top: 0;
+  width: max-content; max-width: min(250px, 62vw);
+  padding: 8px 16px 10px;
+  background: var(--cream); color: var(--ink);
+  border-radius: 18px;
+  font-size: clamp(1.3rem, 2.8vh, 1.7rem); font-weight: 700; line-height: 1.1;
+  text-align: center; text-wrap: balance;
+  box-shadow: 0 6px 18px #06102466;
+  opacity: 0; scale: .6;
+  transform-origin: var(--tail, 50%) 100%;
+  transition: opacity .2s, scale .3s cubic-bezier(.3,1.5,.5,1);
+  pointer-events: none;
+}
+#bubble::after {
+  content: ""; position: absolute; left: var(--tail, 50%); top: calc(100% - 1px);
+  width: 20px; height: 15px; margin-left: -10px;
+  background: inherit; clip-path: polygon(0 0, 100% 0, 60% 100%);
+}
+#bubble.on { opacity: 1; scale: 1; }
+
+/* ---------- Buquê ---------- */
+#stage {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.5vh, env(safe-area-inset-bottom));
+  width: var(--w);
+  height: calc(var(--w) * 1.4);
+  transform: translateX(-50%);
+}
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+#flowers { inset: auto; left: -20%; top: calc(-60 * var(--u)); width: 140%; height: calc(900 * var(--u)); }
+
+/* ---------- Cartinha pendurada ---------- */
+#tag {
+  position: absolute;
+  left: calc(312 * var(--u));
+  top: calc(640 * var(--u));
+  width: 0; height: 0;
+  animation: swing 3.6s ease-in-out infinite alternate;
+}
+@keyframes swing {
+  from { transform: rotate(-31deg); }
+  to   { transform: rotate(-22deg); }
+}
+.string {
+  position: absolute; left: calc(-2 * var(--u)); top: 0;
+  width: calc(4 * var(--u)); height: calc(66 * var(--u));
+  background: linear-gradient(90deg, #8f0f26, #e8506a 50%, #8f0f26);
+}
+#card {
+  position: absolute;
+  left: calc(-62 * var(--u)); top: calc(58 * var(--u));
+  width: calc(124 * var(--u)); height: calc(84 * var(--u));
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+  transform: rotate(16deg);
+  transform-origin: 50% 6%;
+  transition: transform .3s ease, opacity .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+#card::after { content: ""; position: absolute; inset: -10px; } /* área de toque maior */
+#card:hover { transform: rotate(10deg) scale(1.1); }
+#card:focus-visible, #close:focus-visible { outline: 3px solid #ffd98a; outline-offset: 4px; border-radius: 4px; }
+#card.away { opacity: 0; }
+
+/* envelope: o mesmo desenho na miniatura e no tamanho grande */
+.env { display: block; position: relative; width: 100%; height: 100%; container-type: size; }
+.env > span { position: absolute; inset: 0; }
+.env-back { background: #cdb387; border-radius: 3px; box-shadow: 0 6px 16px #06102459; }
+.env-pocket { filter: drop-shadow(0 -1px 1px #6b522c66); }
+.env-pocket::before {
+  content: ""; position: absolute; inset: 0; border-radius: 3px;
+  background: linear-gradient(170deg, #fff8ea, #ecdab9);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap { filter: drop-shadow(0 2px 2px #6b522c80); transform-origin: 50% 0; }
+.env-flap::before {
+  content: ""; position: absolute; inset: 0; border-radius: 3px;
+  background: linear-gradient(180deg, #fffaf0, #f0dfc0);
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+}
+.env > .seal {
+  inset: auto; left: 50%; top: 58%;
+  width: 24cqw; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e8506a, #b81631 55%, #7f0a20);
+  box-shadow: 0 1px 4px #3a000a80;
+}
+.seal::before {
+  content: ""; position: absolute; inset: 25%;
+  background: #ffd9d9;
+
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 30C3 20 1 14 1 10a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 4-2 10-15 20z'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 30C3 20 1 14 1 10a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 4-2 10-15 20z'/></svg>") center/contain no-repeat;
+
+}
+
+#hint {
+  position: absolute; left: 0; right: 0;
+  bottom: max(1.2vh, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: clamp(1.25rem, 2.6vh, 1.6rem);
+  font-weight: 700;
+  color: #24406a;
+  opacity: 0;
+  transition: opacity 1.2s;
+  pointer-events: none;
+}
+#hint.on { opacity: 1; }
+
+/* ---------- Bilhete aberto ---------- */
+#letter {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 0; border: 0; background: none;
+  overflow: hidden;
+  color: var(--ink);
+}
+#letter[open] { display: grid; place-items: center; }
+#letter::backdrop { background: none; }
+#letter > * { grid-area: 1 / 1; }
+.veil { position: absolute; inset: 0; background: #050d1dc4; }
+#envelope { width: min(84vw, 460px); height: auto; aspect-ratio: 124 / 84; }
+
+#note {
+  position: relative;
+  width: min(88vw, 480px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(22px, 5vw, 36px) clamp(24px, 7vw, 48px) clamp(28px, 6vw, 44px);
+  text-align: center;
+  font-size: clamp(1.5rem, 5.6vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.28;
+  text-wrap: pretty;
+  background: linear-gradient(165deg, #fffaf0, #f7ead2);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 8px #fffaf0, inset 0 0 0 9.5px #c9a45c, 0 24px 70px #000a;
+}
+#note p + p { margin-top: .7em; }
+.holly { display: block; width: 120px; margin: 0 auto 6px; }
+.greeting { font-size: 1.55em; font-weight: 700; line-height: 1.05; color: var(--red); }
+.closing { font-weight: 700; color: #24583a; }
+#close {
+  position: absolute; right: 12px; top: 12px;
+  width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: none;
+  color: #7f0a20; font: 700 30px/1 Georgia, serif;
+  cursor: pointer;
+}
+#close:hover { background: #b816311a; }
+
+@media (max-width: 699px) and (orientation: portrait) {
+  #stage { bottom: calc(max(1.2vh, env(safe-area-inset-bottom)) + 30px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tag, #santa .leg { animation: none; }
+  #tag { transform: rotate(-26deg); }
+}

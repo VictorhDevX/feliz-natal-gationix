@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1a33">
+  <title>Feliz Natal, meu amor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c8203a' d='M16 28C4 19 3 13 3 10a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 3-1 9-13 18z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="sr-only">Um buquê de Natal para o meu amor</h1>
+
+  <!-- Cenário: céu, trenó e neve de trás -->
+  <canvas id="sky" class="layer" aria-hidden="true"></canvas>
+  <div id="santa" aria-hidden="true"></div>
+  <canvas id="trees" class="layer" aria-hidden="true"></canvas>
+  <canvas id="snow-back" class="layer" aria-hidden="true"></canvas>
+  <!-- Resmungo, o duende rabugento (desenhado no script.js) -->
+  <div id="elf" aria-hidden="true"></div>
+  <div id="grip" aria-hidden="true"></div>
+
+  <!-- Buquê -->
+  <main id="stage">
+    <svg class="fill" viewBox="0 0 600 840" aria-hidden="true">
+      <defs>
+        <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9d8bb"/><stop offset="1" stop-color="#8d7452"/>
+        </linearGradient>
+        <radialGradient id="ground"><stop offset="0" stop-color="#0b1c36" stop-opacity=".55"/><stop offset="1" stop-color="#0b1c36" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="305" cy="796" rx="190" ry="26" fill="url(#ground)"/>
+      <path d="M300 625 L34 392 L62 268 L178 286 L300 214 L424 286 L538 268 L566 392Z" fill="url(#inner)" stroke="#c9a45c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M300 625 L62 268 M300 625 L538 268" stroke="#7d6544" stroke-opacity=".35" stroke-width="2"/>
+    </svg>
+
+    <canvas id="flowers" class="fill" role="img" aria-label="Buquê de lírios, tulipas e gérberas desabrochando, com pinheiro, eucalipto e frutinhas vermelhas"></canvas>
+
+    <svg class="fill" viewBox="0 0 600 840" aria-hidden="true">
+      <defs>
+        <linearGradient id="paperL" x1="0" y1="0" x2="1" y2=".5">
+          <stop offset="0" stop-color="#fbf3e4"/><stop offset=".55" stop-color="#efdfc5"/><stop offset="1" stop-color="#d9c29c"/>
+        </linearGradient>
+        <linearGradient id="paperR" x1="1" y1="0" x2="0" y2=".6">
+          <stop offset="0" stop-color="#f6ead5"/><stop offset=".6" stop-color="#dfcba9"/><stop offset="1" stop-color="#b79d74"/>
+        </linearGradient>
+        <linearGradient id="skirt" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f7ecd8"/><stop offset=".22" stop-color="#d8c19b"/><stop offset=".4" stop-color="#f5e8d1"/>
+          <stop offset=".62" stop-color="#d3bb94"/><stop offset=".8" stop-color="#efdfc4"/><stop offset="1" stop-color="#bfa67d"/>
+        </linearGradient>
+        <linearGradient id="satin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e2374f"/><stop offset=".45" stop-color="#b81631"/><stop offset="1" stop-color="#7f0a20"/>
+        </linearGradient>
+        <linearGradient id="satin2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c91f3a"/><stop offset=".5" stop-color="#e8506a"/><stop offset="1" stop-color="#8f0f26"/>
+        </linearGradient>
+      </defs>
+
+      <!-- saia do embrulho -->
+      <path d="M266 618 C252 690 214 742 192 794 L234 778 L268 803 L304 781 L342 804 L374 779 L412 794 C388 742 348 690 334 618Z" fill="url(#skirt)" stroke="#c9a45c" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M280 640 L234 778 M291 640 L268 803 M301 640 L304 781 M311 640 L342 804 M321 640 L374 779" stroke="#8d7452" stroke-opacity=".4" stroke-width="1.6" fill="none"/>
+
+      <!-- folhas da frente do papel -->
+      <path d="M566 392 C500 432 372 492 236 540 L266 632 L334 632Z" fill="url(#paperR)" stroke="#c9a45c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M520 420 L326 628 M430 470 L312 628" stroke="#8d7452" stroke-opacity=".28" stroke-width="2"/>
+      <path d="M34 392 C110 440 236 500 384 546 L334 632 L266 632Z" fill="#46351c" opacity=".22" transform="translate(5 7)"/>
+      <path d="M34 392 C110 440 236 500 384 546 L334 632 L266 632Z" fill="url(#paperL)" stroke="#c9a45c" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M84 424 L274 628 M176 474 L287 628 M282 516 L306 628" stroke="#a88c62" stroke-opacity=".38" stroke-width="2"/>
+
+      <!-- fita -->
+      <path d="M262 606 Q300 620 338 606 L336 640 Q300 654 264 640Z" fill="url(#satin)"/>
+      <path d="M290 634 C262 676 236 700 222 752 L240 746 L254 762 C266 712 292 684 308 640Z" fill="url(#satin2)"/>
+      <path d="M296 640 C296 682 282 716 286 768 L300 757 L315 768 C314 716 324 682 312 638Z" fill="url(#satin)"/>
+      <path d="M300 626 C262 566 184 566 176 610 C170 658 246 664 300 630Z" fill="url(#satin)"/>
+      <path d="M290 624 C258 590 204 590 200 612 C200 634 250 640 290 628Z" fill="#650617"/>
+      <path d="M300 626 C338 566 416 566 424 610 C430 658 354 664 300 630Z" fill="url(#satin)"/>
+      <path d="M310 624 C342 590 396 590 400 612 C400 634 350 640 310 628Z" fill="#650617"/>
+      <path d="M190 594 C212 572 252 582 280 610 M410 594 C388 572 348 582 320 610" stroke="#ff93a5" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="282" y="606" width="36" height="42" rx="11" fill="url(#satin2)"/>
+      <path d="M291 612 Q287 627 291 642 M307 612 Q311 627 308 642" stroke="#6d0a1d" stroke-opacity=".5" stroke-width="2" fill="none"/>
+    </svg>
+
+    <!-- Cartinha pendurada -->
+    <div id="tag">
+      <span class="string" aria-hidden="true"></span>
+      <button id="card" type="button" aria-haspopup="dialog" aria-label="Abrir a cartinha">
+        <span class="env env-mini" aria-hidden="true">
+          <span class="env-back"></span><span class="env-pocket"></span><span class="env-flap"></span><span class="seal"></span>
+        </span>
+      </button>
+    </div>
+  </main>
+
+  <canvas id="snow-front" class="layer" aria-hidden="true"></canvas>
+  <p id="bubble" role="status"></p>
+  <p id="hint">Toque na cartinha</p>
+
+  <!-- Bilhete -->
+  <dialog id="letter" aria-label="Bilhete de Natal">
+    <div class="veil"></div>
+    <div id="envelope" class="env" aria-hidden="true">
+      <span class="env-back"></span><span class="env-pocket"></span><span class="env-flap"></span><span class="seal"></span>
+    </div>
+    <article id="note">
+      <button id="close" type="button" aria-label="Fechar o bilhete">&times;</button>
+      <svg class="holly" viewBox="0 0 120 60" aria-hidden="true">
+        <g fill="#2f6b46" stroke="#1d4a30" stroke-width="1.2" stroke-linejoin="round">
+          <path d="M58 34 Q50 34 46 26 Q40 30 35 22 Q28 25 24 17 Q16 19 6 14 Q9 24 15 28 Q15 36 24 37 Q28 44 36 41 Q44 47 58 36Z"/>
+          <path d="M62 34 Q70 34 74 26 Q80 30 85 22 Q92 25 96 17 Q104 19 114 14 Q111 24 105 28 Q105 36 96 37 Q92 44 84 41 Q76 47 62 36Z"/>
+        </g>
+        <path d="M10 17 Q34 33 58 35 M110 17 Q86 33 62 35" fill="none" stroke="#8fc0a0" stroke-width="1.2"/>
+        <g fill="#c8203a"><circle cx="53" cy="37" r="7.5"/><circle cx="67" cy="37" r="7.5"/><circle cx="60" cy="47" r="7.5"/></g>
+        <g fill="#fff" opacity=".7"><circle cx="50.500" cy="34.500" r="2"/><circle cx="64.500" cy="34.500" r="2"/><circle cx="57.500" cy="44.500" r="2"/></g>
+      </svg>
+      <p class="greeting">Feliz natal meu amor!</p>
+      <p>Mais um natal de muitos que quero passar ao seu lado, você é muito importante e especial, eu te amo! Espero que goste dos presentes.</p>
+      <p class="closing">Eu por você, você por mim e Deus por nós dois sempre!</p>
+    </article>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
